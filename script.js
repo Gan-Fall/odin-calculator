@@ -98,3 +98,9 @@ document.querySelector("#equal").addEventListener("click", () => {
         return
     }
 });
+
+document.querySelector("#clear").addEventListener("click", () => {
+    operandA = operandB = "0";
+    operator = undefined;
+    updateDisplay();
+});
