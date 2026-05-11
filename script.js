@@ -1,3 +1,4 @@
+// Function definitions
 function add(x, y) {
     return x + y
 }
@@ -69,6 +70,7 @@ function removeLeading0s(str) {
     else return str
 }
 
+// Program Logic
 let operator, operandA, operandB;
 operandA = operandB = "0";
 const display = document.querySelector("#display");
@@ -84,3 +86,15 @@ for (operatorBtn of document.querySelectorAll("#buttons .operator")) {
         operatorClicked(event.target.textContent);
     });
 }
+
+document.querySelector("#equal").addEventListener("click", () => {
+    if (typeof operator === "undefined") {
+        return
+    } else {
+        operandA = operate(operator, operandA, operandB);
+        operandB = "0";
+        operator = undefined;
+        updateDisplay();
+        return
+    }
+});
