@@ -1,0 +1,38 @@
+body {
+    box-sizing: border-box;
+}
+
+#calc {
+    display: flex;
+    flex-direction: column;
+    height: 98vh;
+}
+
+#display {
+    background-color: lightgray;
+    border-radius: 6px;
+    font-size: 8vh;
+    padding: 0 2vw;
+
+    /*Make calculator display numbers go on bottom righ*/
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+
+    /*Display should be 1/4th the height of buttons*/
+    flex: 1;
+}
+
+#buttons {
+    /*Children (Individual buttons) flex properties*/
+    display: flex;
+    flex-wrap: wrap;
+
+    /*Parent flex properties*/
+    flex: 4;
+}
+
+#buttons button {
+    flex: 1 0 20vw;
+    font-size: 6vh;
+}
