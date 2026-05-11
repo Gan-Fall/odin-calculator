@@ -15,6 +15,16 @@ function divide(x, y) {
 }
 
 function operate(operator, x, y) {
+    switch (operator) {
+        case "+":
+            return add(+x, +y)
+        case "-":
+            return subtract(+x, +y)
+        case "*":
+            return multiply(+x, +y)
+        case "/":
+            return divide(+x, +y)
+    }
 }
 
 function digitClicked(digit) {
@@ -26,6 +36,23 @@ function digitClicked(digit) {
         operandB = removeLeading0s(operandB);
     }
     updateDisplay();
+}
+
+function operatorClicked(selectedOperator) {
+    if (typeof operator !== "undefined") {
+        operandA = operate(operator, operandA, operandB);
+        operandB = "0";
+        operator = selectedOperator;
+        updateDisplay()
+    }
+
+    if (selectedOperator === "x") {
+        operator = "*";
+        updateDisplay();
+    } else {
+        operator = selectedOperator;
+        updateDisplay();
+    }
 }
 
 function updateDisplay() {
@@ -49,5 +76,11 @@ const display = document.querySelector("#display");
 for (digit of document.querySelectorAll("#buttons .digit")) {
     digit.addEventListener("click", event => {
         digitClicked(event.target.textContent);
+    });
+}
+
+for (operatorBtn of document.querySelectorAll("#buttons .operator")) {
+    operatorBtn.addEventListener("click", event => {
+        operatorClicked(event.target.textContent);
     });
 }
