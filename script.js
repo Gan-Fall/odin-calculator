@@ -56,6 +56,19 @@ function operatorClicked(selectedOperator) {
     }
 }
 
+function pointClicked() {
+    if (typeof operator === "undefined") {
+        if (operandA.at(-1) === "." || operandA.includes(".")) return;
+        operandA += ".";
+        operandA = removeLeading0s(operandA);
+    } else {
+        if (operandB.at(-1) === "." || operandB.includes(".")) return;
+        operandB += ".";
+        operandB = removeLeading0s(operandB);
+    }
+    updateDisplay();
+}
+
 function updateDisplay() {
     if (typeof operator === "undefined") {
         display.textContent = operandA;
@@ -66,7 +79,7 @@ function updateDisplay() {
 }
 
 function removeLeading0s(str) {
-    if (str[0] === "0" && !(str.length === 1)) return removeLeading0s(str.slice(1))
+    if (str[0] === "0" && !(str.length === 1) && str[1] !== ".") return removeLeading0s(str.slice(1))
     else return str
 }
 
@@ -103,4 +116,8 @@ document.querySelector("#clear").addEventListener("click", () => {
     operandA = operandB = "0";
     operator = undefined;
     updateDisplay();
+});
+
+document.querySelector("#point").addEventListener("click", () => {
+    pointClicked();
 });
