@@ -69,6 +69,22 @@ function pointClicked() {
     updateDisplay();
 }
 
+function undoClicked() {
+    if (typeof operator === "undefined") {
+        if (operandA.length === 1) operandA = "0";
+        else if (!Number.isFinite(+operandA)) operandA = "0";
+        else operandA = operandA.slice(0, -1);
+    } else {
+        if (operandB.length === 1) {
+            if (operandB === "0") operator = undefined;
+            else operandB = "0";
+        }
+        else if (!Number.isFinite(+operandB)) operandB = "0"; // Not sure its possible to have NaN or Infinity in the second operand
+        else operandB = operandB.slice(0, -1);
+    }
+    updateDisplay();
+}
+
 function updateDisplay() {
     if (typeof operator === "undefined") {
         display.textContent = operandA;
@@ -120,4 +136,8 @@ document.querySelector("#clear").addEventListener("click", () => {
 
 document.querySelector("#point").addEventListener("click", () => {
     pointClicked();
+});
+
+document.querySelector("#undo").addEventListener("click", () => {
+    undoClicked();
 });
