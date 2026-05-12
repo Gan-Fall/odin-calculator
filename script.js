@@ -141,3 +141,34 @@ document.querySelector("#point").addEventListener("click", () => {
 document.querySelector("#undo").addEventListener("click", () => {
     undoClicked();
 });
+
+document.querySelector("body").addEventListener("keydown", event => {
+    function isNumber(x) {
+        return +x
+    }
+
+    if (isNumber(event.key)) digitClicked(event.key);
+    else if (event.key === "Backspace") undoClicked();
+    else if (event.key === "Delete") {
+        operandA = operandB = "0";
+        operator = undefined;
+        updateDisplay();
+    }
+    else if (event.key === "+"
+        || event.key === "-"
+        || event.key === "*"
+        || event.key === "x"
+        || event.key === "/") operatorClicked(event.key);
+    else if (event.key === ".") pointClicked();
+    else if (event.key === "=" || event.key === "Enter") {
+        if (typeof operator === "undefined") {
+            return
+        } else {
+            operandA = operate(operator, operandA, operandB);
+            operandB = "0";
+            operator = undefined;
+            updateDisplay();
+            return
+        }
+    }
+});
